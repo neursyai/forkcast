@@ -1,0 +1,19 @@
+# Archon project settings. Commit this file: every factory run reads it from its own checkout.
+
+# Which models the factory uses. The pack's stages ask for a role (@builder, @reviewer, ...)
+# that falls back to one of these three tiers. Keep the block for your coding agent and delete
+# the other two.
+
+# Codex, budget setup: the owner's own model at medium effort (ChatGPT Plus plan).
+assistant: codex
+tiers:
+  large: { provider: codex, model: gpt-5.6-sol, effort: medium }
+  medium: { provider: codex, model: gpt-5.6-sol, effort: medium }
+  small: { provider: codex, model: gpt-5.6-sol, effort: low }
+
+worktree:
+  # Base every worktree on main without asking GitHub first (a failed lookup kills the run).
+  baseBranch: main
+  # Each new worktree gets its dependencies, so `bun run check` works in it at once.
+  postCreate:
+    - bun install
