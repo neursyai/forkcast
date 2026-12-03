@@ -8,9 +8,9 @@ export function buildGroceryList(planned: readonly (readonly Ingredient[])[]): G
   for (const ingredients of planned) {
     for (const ingredient of ingredients) {
       const name = ingredient.name.trim();
-      const unit = ingredient.unit.trim();
+      const unit = ingredient.unit;
       const quantityKind = ingredient.quantity === null ? "none" : "quantity";
-      const key = `${name.toLowerCase()}\0${unit.toLowerCase()}\0${quantityKind}`;
+      const key = `${name.toLowerCase()}\0${unit}\0${quantityKind}`;
       const existing = lines.get(key);
 
       if (!existing) {

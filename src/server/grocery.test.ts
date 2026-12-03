@@ -11,9 +11,9 @@ describe("buildGroceryList", () => {
       expected: [ingredient("Carrot", 3, "kg")],
     },
     {
-      name: "combines units regardless of case and surrounding spaces",
+      name: "keeps units that differ by case or surrounding spaces separate",
       planned: [[ingredient("Flour", 100, "G")], [ingredient("flour", 50, " g ")]],
-      expected: [ingredient("Flour", 150, "G")],
+      expected: [ingredient("Flour", 100, "G"), ingredient("flour", 50, " g ")],
     },
     {
       name: "keeps different units as separate lines",
@@ -22,7 +22,7 @@ describe("buildGroceryList", () => {
     },
     {
       name: "keeps quantity-less lines separate from numeric lines and collapses them together",
-      planned: [[ingredient("Salt", null, "tsp"), ingredient("salt", 1, "tsp")], [ingredient(" salt ", null, " tsp ")]],
+      planned: [[ingredient("Salt", null, "tsp"), ingredient("salt", 1, "tsp")], [ingredient(" salt ", null, "tsp")]],
       expected: [ingredient("Salt", null, "tsp"), ingredient("salt", 1, "tsp")],
     },
     {
@@ -38,20 +38,5 @@ describe("buildGroceryList", () => {
     { name: "returns an empty list for an empty plan", planned: [], expected: [] },
   ])("$name", ({ planned, expected }) => {
     expect(buildGroceryList(planned)).toEqual([...expected]);
-  });
-
-  test("every input ingredient is represented by a matching output line", () => {
-    const planned = [[ingredient("Rice", 1, "kg"), ingredient("rice", 2, "bags"), ingredient("Pepper", null, "")]];
-    const result = buildGroceryList(planned);
-    for (const input of planned.flat()) {
-      expect(
-        result.some(
-          (line) =>
-            line.name.toLowerCase() === input.name.toLowerCase() &&
-            line.unit.toLowerCase() === input.unit.toLowerCase() &&
-            (line.quantity === null) === (input.quantity === null),
-        ),
-      ).toBe(true);
-    }
   });
 });

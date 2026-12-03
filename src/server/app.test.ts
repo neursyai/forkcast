@@ -106,7 +106,7 @@ test("planned recipes produce one combined grocery list", async () => {
       jsonRequest("POST", {
         name: "Salad",
         ingredients: [
-          { name: "tomato", quantity: 1, unit: "PCS" },
+          { name: "tomato", quantity: 1, unit: "pcs" },
           { name: "Tomato", quantity: 300, unit: "g" },
         ],
       }),

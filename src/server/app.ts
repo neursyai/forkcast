@@ -28,7 +28,7 @@ function ingredientFrom(value: unknown): Ingredient | string {
   return {
     name: input.name.trim(),
     quantity: input.quantity === undefined || input.quantity === null ? null : input.quantity,
-    unit: (input.unit ?? "").trim() as string,
+    unit: (input.unit ?? "") as string,
   };
 }
 
