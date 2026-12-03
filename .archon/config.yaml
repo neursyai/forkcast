@@ -4,12 +4,19 @@
 # that falls back to one of these three tiers. Keep the block for your coding agent and delete
 # the other two.
 
-# Codex, budget setup: the owner's own model at medium effort (ChatGPT Plus plan).
+# Mixed setup for two $20 plans (Claude Pro + ChatGPT Plus): code is built on Codex,
+# judged by Claude, so neither plan carries the whole day and reviews use a different
+# provider than the builder (the pack's advice).
+#   large  -> planner, reviewer, product-reviewer, test-checker, manager
+#   medium -> judge, link, host, lander, reporter
+#   small  -> verdict
 assistant: codex
 tiers:
-  large: { provider: codex, model: gpt-5.6-sol, effort: medium }
+  large: { provider: claude, model: claude-sonnet-5-5 }
   medium: { provider: codex, model: gpt-5.6-sol, effort: medium }
-  small: { provider: codex, model: gpt-5.6-sol, effort: low }
+  small: { provider: claude, model: claude-haiku-5-5 }
+aliases:
+  '@builder': { provider: codex, model: gpt-5.6-sol, effort: medium }
 
 worktree:
   # Base every worktree on main without asking GitHub first (a failed lookup kills the run).
